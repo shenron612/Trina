@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Something For You</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Passcode Lock Screen -->
+  <section id="lock-screen" class="lock-screen" aria-label="Passcode lock screen">
+    <div class="lock-card">
+      <div class="lock-heart" aria-hidden="true">❤</div>
+      <h1 class="lock-title">Enter Passcode</h1>
+      <p class="lock-subtitle">Unlock your little keepsake</p>
+
+      <!-- 6 PIN Dots -->
+      <div id="pin-dots" class="pin-dots" aria-live="polite">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
+      <p id="pin-message" class="pin-message" role="alert"></p>
+
+      <!-- Numeric Keypad -->
+      <div class="keypad" role="group" aria-label="Numeric keypad">
+        <button type="button" class="key-btn" data-digit="1">1</button>
+        <button type="button" class="key-btn" data-digit="2">2</button>
+        <button type="button" class="key-btn" data-digit="3">3</button>
+        <button type="button" class="key-btn" data-digit="4">4</button>
+        <button type="button" class="key-btn" data-digit="5">5</button>
+        <button type="button" class="key-btn" data-digit="6">6</button>
+        <button type="button" class="key-btn" data-digit="7">7</button>
+        <button type="button" class="key-btn" data-digit="8">8</button>
+        <button type="button" class="key-btn" data-digit="9">9</button>
+
+        <button type="button" class="key-btn key-action" data-action="clear" aria-label="Clear passcode">C</button>
+        <button type="button" class="key-btn" data-digit="0">0</button>
+        <button type="button" class="key-btn key-action" data-action="delete" aria-label="Delete last digit">⌫</button>
+      </div>
+
+      <button type="button" id="submit-btn" class="submit-btn">Unlock</button>
+    </div>
+  </section>
+
+  <!-- Main Website Content (Revealed After Unlock) -->
+  <main id="main-content" class="main-content hidden">
+    <!-- Swirling Flower Vortex / Tornado Transition -->
+    <section id="wreath-section" class="wreath-section" aria-label="Floral vortex entrance">
+      <div class="wreath-sticky">
+        <div id="flower-vortex" class="flower-vortex" aria-hidden="true"></div>
+
+        <div id="wreath-badge" class="wreath-badge">
+          <p class="badge-title">A Little Something<br />For You</p>
+          <p class="badge-scroll">SCROLL DOWN</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Crimson Story Section: Polaroids + Hero Quote + Love Letter -->
+    <section id="story-section" class="story-section" aria-label="Memories and love letter">
+      <div class="story-container">
+        <div class="hero-quote">
+          <p class="script-quote">I love you so much, baby</p>
+          <span class="scroll-indicator">SCROLL</span>
+        </div>
+
+        <!-- Scattered Polaroids -->
+        <div class="polaroid-grid">
+          <figure class="polaroid tilt-left">
+            <img src="photos/photo1.jpg" alt="Memory 1" />
+            <figcaption>Our favorite day</figcaption>
+          </figure>
+          <figure class="polaroid tilt-right">
+            <img src="photos/photo2.jpg" alt="Memory 2" />
+            <figcaption>Always smiling</figcaption>
+          </figure>
+          <figure class="polaroid tilt-slight-left">
+            <img src="photos/photo3.jpg" alt="Memory 3" />
+            <figcaption>Golden moments</figcaption>
+          </figure>
+          <figure class="polaroid tilt-slight-right">
+            <img src="photos/photo4.jpg" alt="Memory 4" />
+            <figcaption>With you</figcaption>
+          </figure>
+        </div>
+
+        <!-- Love Letter Card -->
+        <article class="letter-card" aria-label="Love letter">
+          <p class="letter-greeting">My love,</p>
+          <p class="letter-body">
+            Every moment with you feels like my favorite place to be. Thank you for the laughter,
+            the quiet talks, and the warmth you bring into my everyday life. I made this little
+            space just to remind you how deeply you are loved and appreciated.
+          </p>
+          <p class="letter-signoff">With all my love,</p>
+          <p class="letter-author">Yours always</p>
+        </article>
+
+        <!-- Placeholder for Step 3: Songs & Finale -->
+        <div id="next-sections-placeholder" class="next-placeholder">
+          <p>Next up: <strong>Our Top Songs</strong> & the <strong>Heart Finale</strong>.</p>
+        </div>
+
+        <!-- Our Top Songs Section (Spotify On-Page Embeds) -->
+        <section id="songs-section" class="songs-section" aria-label="Our top songs">
+          <header class="songs-header">
+            <h2 class="songs-title">Our Top Songs</h2>
+            <p class="songs-subtitle">THE SOUNDTRACK OF US</p>
+          </header>
+
+          <div id="songs-grid" class="songs-grid">
+            <!-- Spotify embed cards get injected here by app.js -->
+          </div>
+        </section>
+
+        <!-- Tiled Hearts Finale Section -->
+        <section id="finale-section" class="finale-section" aria-label="Closing message">
+          <div id="hearts-pattern" class="hearts-pattern" aria-hidden="true"></div>
+          <div class="finale-overlay">
+            <p id="typed-finale" class="finale-text"></p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
